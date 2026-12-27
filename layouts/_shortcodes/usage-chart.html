@@ -1,0 +1,126 @@
+{{- $isZh := eq .Page.Lang "zh" -}}
+<section class="usage-panel" aria-label="{{ if $isZh }}本地 Token 用量统计{{ else }}Measured local token usage{{ end }}">
+  <div class="usage-kpis">
+    <div class="usage-kpi">
+      <div class="usage-kpi-value">51.2B</div>
+      <div class="usage-kpi-label">{{ if $isZh }}总 Token（含缓存读取）{{ else }}Total tokens (incl. cache reads){{ end }}</div>
+      <div class="usage-kpi-sub">51,215,211,144</div>
+    </div>
+    <div class="usage-kpi">
+      <div class="usage-kpi-value">91</div>
+      <div class="usage-kpi-label">{{ if $isZh }}活跃天数{{ else }}Distinct active days{{ end }}</div>
+      <div class="usage-kpi-sub">{{ if $isZh }}2026.05 – 2026.12{{ else }}May – Dec 2026{{ end }}</div>
+    </div>
+    <div class="usage-kpi">
+      <div class="usage-kpi-value">1.63B</div>
+      <div class="usage-kpi-label">{{ if $isZh }}非缓存输入{{ else }}Uncached input{{ end }}</div>
+      <div class="usage-kpi-sub">1,627,844,659</div>
+    </div>
+    <div class="usage-kpi">
+      <div class="usage-kpi-value">172M</div>
+      <div class="usage-kpi-label">{{ if $isZh }}输出（含 68M 推理）{{ else }}Output (incl. 68M reasoning){{ end }}</div>
+      <div class="usage-kpi-sub">172,454,871</div>
+    </div>
+  </div>
+
+  <div class="usage-block">
+    <h3 class="usage-block-title">{{ if $isZh }}按模型提供方（总 Token，含缓存读取）{{ else }}By provider (total tokens, incl. cache reads){{ end }}</h3>
+    <div class="bar-chart" role="list">
+      <div class="bar-row" role="listitem">
+        <div class="bar-row-head">
+          <span class="bar-label">Codex (OpenAI)</span>
+          <span class="bar-val">28.5B <span class="bar-pct">(55.6%)</span></span>
+        </div>
+        <div class="bar-track" aria-hidden="true">
+          <div class="bar-fill bar-codex" style="width: 55.61%;"></div>
+        </div>
+      </div>
+
+      <div class="bar-row" role="listitem">
+        <div class="bar-row-head">
+          <span class="bar-label">{{ if $isZh }}Antigravity (Gemini 模型){{ else }}Antigravity (Gemini models){{ end }}</span>
+          <span class="bar-val">15.0B <span class="bar-pct">(29.3%)</span></span>
+        </div>
+        <div class="bar-track" aria-hidden="true">
+          <div class="bar-fill bar-gemini" style="width: 29.33%;"></div>
+        </div>
+      </div>
+
+      <div class="bar-row" role="listitem">
+        <div class="bar-row-head">
+          <span class="bar-label">Claude</span>
+          <span class="bar-val">7.16B <span class="bar-pct">(14.0%)</span></span>
+        </div>
+        <div class="bar-track" aria-hidden="true">
+          <div class="bar-fill bar-claude" style="width: 13.99%;"></div>
+        </div>
+      </div>
+
+      <div class="bar-row" role="listitem">
+        <div class="bar-row-head">
+          <span class="bar-label">Grok</span>
+          <span class="bar-val">0.55B <span class="bar-pct">(1.1%)</span></span>
+        </div>
+        <div class="bar-track" aria-hidden="true">
+          <div class="bar-fill bar-grok" style="width: 1.08%;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="usage-block">
+    <h3 class="usage-block-title">{{ if $isZh }}按 Token 类型拆解{{ else }}Breakdown by token type{{ end }}</h3>
+    <div class="stacked-bar" aria-hidden="true">
+      <span class="stack-seg stack-cache-read" style="width: 96.31%;" title="Cached input: 96.3%"></span>
+      <span class="stack-seg stack-uncached" style="width: 3.18%;" title="Uncached input: 3.2%"></span>
+      <span class="stack-seg stack-output" style="width: 0.34%;" title="Output: 0.34%"></span>
+      <span class="stack-seg stack-cache-write" style="width: 0.17%;" title="Cache creation: 0.17%"></span>
+    </div>
+    <div class="usage-table-wrap">
+      <table class="usage-table">
+        <thead>
+          <tr>
+            <th>{{ if $isZh }}类别{{ else }}Category{{ end }}</th>
+            <th class="num">{{ if $isZh }}精确值{{ else }}Exact tokens{{ end }}</th>
+            <th class="num">{{ if $isZh }}约数{{ else }}Approx.{{ end }}</th>
+            <th class="num">{{ if $isZh }}占比{{ else }}Share{{ end }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="swatch stack-cache-read" aria-hidden="true"></span>{{ if $isZh }}缓存读取（Cached input）{{ else }}Cached input (cache reads){{ end }}</td>
+            <td class="num">49,325,515,653</td>
+            <td class="num">~49.3B</td>
+            <td class="num">96.3%</td>
+          </tr>
+          <tr>
+            <td><span class="swatch stack-uncached" aria-hidden="true"></span>{{ if $isZh }}非缓存输入（Uncached input）{{ else }}Uncached input{{ end }}</td>
+            <td class="num">1,627,844,659</td>
+            <td class="num">~1.63B</td>
+            <td class="num">3.2%</td>
+          </tr>
+          <tr>
+            <td><span class="swatch stack-output" aria-hidden="true"></span>{{ if $isZh }}输出（含 67,618,402 推理）{{ else }}Output (incl. 67,618,402 reasoning){{ end }}</td>
+            <td class="num">172,454,871</td>
+            <td class="num">~172M</td>
+            <td class="num">0.34%</td>
+          </tr>
+          <tr>
+            <td><span class="swatch stack-cache-write" aria-hidden="true"></span>{{ if $isZh }}缓存写入（Cache creation）{{ else }}Cache creation{{ end }}</td>
+            <td class="num">89,395,961</td>
+            <td class="num">~89M</td>
+            <td class="num">0.17%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <p class="usage-scope">
+    {{- if $isZh -}}
+    <strong>统计口径：</strong>单台 Mac 本地会话日志（2026-05-06 至 2026-12-27，共 91 个活跃日），由 T3 Code 统计，不包含 Windows 台式机及纯云端会话，仅为单机下限；总数包含缓存读取。
+    {{- else -}}
+    <strong>Scope:</strong> Local session logs on one Mac (May 6 – Dec 27, 2026; 91 distinct active days), counted by T3 Code. Excludes Windows PC and cloud-only usage (treat as a single-machine lower bound). Totals include cache reads.
+    {{- end -}}
+  </p>
+</section>

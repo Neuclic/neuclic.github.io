@@ -1,0 +1,68 @@
+{{- define "main" }}
+
+<article class="post-single">
+  <header class="post-header">
+    {{ partial "breadcrumbs.html" . }}
+    <h1 class="post-title entry-hint-parent">
+      {{ .Title }}
+    </h1>
+    {{- if .Description }}
+    <div class="post-description">
+      {{ .Description }}
+    </div>
+    {{- end }}
+    {{- $metaItems := slice }}
+    {{- if not (.Param "hideMeta") }}
+      {{- if not .Date.IsZero }}
+        {{- $metaItems = $metaItems | append (printf `<time datetime="%s">%s</time>` (.Date.Format "2006-01-02") (.Date.Format (default "2006-01-02" site.Params.DateFormat))) }}
+      {{- end }}
+      {{- if (.Param "ShowReadingTime") }}
+        {{- $metaItems = $metaItems | append (printf `<span>%s</span>` (i18n "read_time" .ReadingTime | default (printf "%d min" .ReadingTime))) }}
+      {{- end }}
+      {{- if .IsTranslated }}
+        {{- range .Translations }}
+          {{- $label := .Language.Label | default (.Lang | title) }}
+          {{- $metaItems = $metaItems | append (printf `<a href="%s" hreflang="%s">%s</a>` .RelPermalink .Lang $label) }}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- with .OutputFormats.Get "Markdown" }}
+      {{- $metaItems = $metaItems | append (printf `<a href="%s" type="text/markdown" title="%s">Markdown</a>` .RelPermalink (cond (eq $.Lang "zh") "查看本页纯 Markdown 版本" "View clean Markdown version")) }}
+    {{- end }}
+    {{- if gt (len $metaItems) 0 }}
+    <div class="post-meta">
+      {{- delimit $metaItems "&nbsp;&middot;&nbsp;" | safeHTML -}}
+    </div>
+    {{- end }}
+  </header>
+
+  {{- if (.Param "ShowToc") }}
+  {{- partial "toc.html" . }}
+  {{- end }}
+
+  {{- if .Content }}
+  <div class="post-content md-content">
+    {{- if not (.Param "disableAnchoredHeadings") }}
+    {{- partial "anchored_headings.html" .Content -}}
+    {{- else }}{{ .Content }}{{ end }}
+  </div>
+  {{- end }}
+
+  {{- partial "extend_post_content.html" . }}
+
+  <footer class="post-footer">
+    {{- $tags := .Language.Params.Taxonomies.tag | default "tags" }}
+    {{- with ($.GetTerms $tags) }}
+    <ul class="post-tags">
+      {{- range . }}
+      <li><a href="{{ .Permalink }}">{{ .LinkTitle }}</a></li>
+      {{- end }}
+    </ul>
+    {{- end }}
+    {{- if (.Param "ShowPostNavLinks") }}
+    {{- partial "post_nav_links.html" . }}
+    {{- end }}
+  </footer>
+</article>
+
+{{- end }}

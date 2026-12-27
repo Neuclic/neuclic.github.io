@@ -1,0 +1,29 @@
+{{- define "main" }}
+{{- $isZh := eq .Lang "zh" }}
+
+<header class="page-header">
+    <h1>{{ .Title }}</h1>
+    {{- if .Description }}
+    <div class="post-description">
+        {{ .Description }}
+    </div>
+    {{- end }}
+</header>
+
+<div id="searchbox" class="searchbox">
+    <input id="searchInput" disabled placeholder="{{ .Params.placeholder | default (cond $isZh "输入关键词搜索文章与页面..." "Search posts and pages...") }}"
+        aria-label="{{ if $isZh }}搜索{{ else }}Search{{ end }}" type="search" autocomplete="off" maxlength="64">
+    <ul id="searchResults" class="searchResults" aria-label="{{ if $isZh }}搜索结果{{ else }}Search results{{ end }}"></ul>
+</div>
+
+<noscript>
+    <div class="noscript-note">
+        {{- if $isZh }}
+        客户端搜索需要启用 JavaScript。你也可以直接浏览 <a href="{{ "start-here/" | relLangURL }}">从这里开始</a>、<a href="{{ "writing/" | relLangURL }}">全部文章</a> 或 <a href="{{ "/llms.txt" | relURL }}">llms.txt</a> 全站索引。
+        {{- else }}
+        Client-side search requires JavaScript. Without JavaScript, browse <a href="{{ "start-here/" | relLangURL }}">Start Here</a>, <a href="{{ "writing/" | relLangURL }}">all writing</a>, or the plain-text site index at <a href="{{ "/llms.txt" | relURL }}">llms.txt</a>.
+        {{- end }}
+    </div>
+</noscript>
+
+{{- end }}

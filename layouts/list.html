@@ -1,0 +1,67 @@
+{{- define "main" }}
+
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  {{- if .Description }}
+  <div class="post-description">
+    {{ .Description | markdownify }}
+  </div>
+  {{- end }}
+  {{- $metaParts := slice }}
+  {{- if .IsTranslated }}
+    {{- range .Translations }}
+      {{- $label := .Language.Label | default (.Lang | title) }}
+      {{- $metaParts = $metaParts | append (printf `<a href="%s" hreflang="%s">%s</a>` .RelPermalink .Lang $label) }}
+    {{- end }}
+  {{- end }}
+  {{- with .OutputFormats.Get "Markdown" }}
+    {{- $metaParts = $metaParts | append (printf `<a href="%s" type="text/markdown">Markdown</a>` .RelPermalink) }}
+  {{- end }}
+  {{- with .OutputFormats.Get "RSS" }}
+    {{- $metaParts = $metaParts | append (printf `<a href="%s">RSS</a>` .RelPermalink) }}
+  {{- end }}
+  {{- with .OutputFormats.Get "Atom" }}
+    {{- $metaParts = $metaParts | append (printf `<a href="%s">Atom</a>` .RelPermalink) }}
+  {{- end }}
+  {{- if gt (len $metaParts) 0 }}
+  <div class="post-meta">
+    {{- delimit $metaParts "&nbsp;&middot;&nbsp;" | safeHTML -}}
+  </div>
+  {{- end }}
+</header>
+
+{{- if .Content }}
+<div class="post-content md-content">
+  {{ .Content }}
+</div>
+{{- end }}
+
+{{- $pages := union .RegularPages .Sections }}
+{{- if gt (len $pages) 0 }}
+<ul class="writing-list writing-list-section">
+  {{- range $page := $pages }}
+  <li class="writing-item">
+    <time datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date.Format "2006-01-02" }}</time>
+    <div class="writing-item-body">
+      <a class="writing-item-title" href="{{ $page.RelPermalink }}">{{ $page.Title }}</a>
+      {{- if $page.Description }}
+      <p class="writing-item-desc">{{ $page.Description }}</p>
+      {{- else if $page.Summary }}
+      <p class="writing-item-desc">{{ $page.Summary | plainify | htmlUnescape }}</p>
+      {{- end }}
+      <div class="writing-item-meta">
+        {{- if $page.Param "ShowReadingTime" }}
+        <span>{{ i18n "read_time" $page.ReadingTime | default (printf "%d min" $page.ReadingTime) }}</span>
+        {{- end }}
+        {{- with $page.OutputFormats.Get "Markdown" }}
+        {{- if $page.Param "ShowReadingTime" }}<span aria-hidden="true">&middot;</span>{{- end }}
+        <a href="{{ .RelPermalink }}" type="text/markdown">Markdown</a>
+        {{- end }}
+      </div>
+    </div>
+  </li>
+  {{- end }}
+</ul>
+{{- end }}
+
+{{- end }}

@@ -1,0 +1,45 @@
+{{- $pctx := . }}
+{{- if .IsHome }}{{ $pctx = site }}{{ end }}
+{{- $pages := slice }}
+{{- if or $.IsHome $.IsSection }}
+  {{- $pages = where $pctx.RegularPages "Section" "writing" }}
+{{- else }}
+  {{- $pages = $pctx.Pages }}
+{{- end }}
+{{- $limit := site.Config.Services.RSS.Limit }}
+{{- if ge $limit 1 }}
+  {{- $pages = $pages | first $limit }}
+{{- end }}
+{{- $updated := now }}
+{{- if gt (len $pages) 0 }}
+  {{- $updated = (index $pages 0).Lastmod }}
+{{- end }}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\"?>" | safeHTML }}
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{{ site.Language.Locale | default site.Language.Lang }}">
+  <title>{{ if eq .Title site.Title }}{{ site.Title }}{{ else }}{{ with .Title }}{{ . }} — {{ end }}{{ site.Title }}{{ end }}</title>
+  <subtitle>{{ site.Params.description }}</subtitle>
+  <id>{{ .Permalink }}</id>
+  <link href="{{ .Permalink }}" rel="alternate" type="text/html"/>
+  {{- with .OutputFormats.Get "Atom" }}
+  <link href="{{ .Permalink }}" rel="self" type="application/atom+xml"/>
+  {{- end }}
+  <updated>{{ $updated.Format "2006-01-02T15:04:05Z07:00" }}</updated>
+  <author>
+    <name>{{ site.Params.author | default "Mengran Hua (花梦燃)" }}</name>
+    <uri>https://github.com/Neuclic</uri>
+  </author>
+  <generator uri="https://gohugo.io/">Hugo</generator>
+  {{- range $pages }}
+  <entry>
+    <title>{{ .Title }}</title>
+    <id>{{ .Permalink }}</id>
+    <link href="{{ .Permalink }}" rel="alternate" type="text/html"/>
+    {{- with .OutputFormats.Get "Markdown" }}
+    <link href="{{ .Permalink }}" rel="alternate" type="text/markdown"/>
+    {{- end }}
+    <published>{{ .PublishDate.Format "2006-01-02T15:04:05Z07:00" }}</published>
+    <updated>{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}</updated>
+    <summary>{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify }}{{ end }}</summary>
+  </entry>
+  {{- end }}
+</feed>

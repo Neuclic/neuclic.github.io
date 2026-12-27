@@ -1,0 +1,58 @@
+# Mengran Hua (花梦燃 / Neuclic)
+
+> AI Agent / Agent Harness Engineer. Building AI agent platforms, streaming protocols (AG-UI), web workbenches, and open-source agent infrastructure. Open to Shenzhen, Beijing, Hangzhou, Canada, or the UK. Canadian Permanent Resident. English as a working language.
+
+Every page and post on this site also has a clean Markdown version at `<page-url>index.md` (for example, {{ "about/index.md" | absURL }} or {{ "writing/claude-cage-contributions/index.md" | absURL }}).
+
+{{- $enSite := index (where hugo.Sites "Language.Lang" "en") 0 }}
+{{- $zhSite := index (where hugo.Sites "Language.Lang" "zh") 0 }}
+
+{{- with $enSite }}
+
+## Core Pages (English)
+
+- [Home]({{ .Home.Permalink }}index.md) ([HTML]({{ .Home.Permalink }})): Overview, positioning, selected work, and recent writing.
+{{- range slice "start-here" "projects" "open-source" "about" }}
+  {{- with $enSite.GetPage . }}
+    {{- $md := .Permalink }}
+    {{- with .OutputFormats.Get "Markdown" }}{{- $md = .Permalink }}{{- end }}
+- [{{ .Title }}]({{ $md }}) ([HTML]({{ .Permalink }})){{ with .Description }}: {{ . }}{{ end }}
+  {{- end }}
+{{- end }}
+
+## Writing (English)
+{{ range where .RegularPages "Section" "writing" }}
+  {{- $md := .Permalink }}
+  {{- with .OutputFormats.Get "Markdown" }}{{- $md = .Permalink }}{{- end }}
+- [{{ .Title }}]({{ $md }}) ([HTML]({{ .Permalink }}), {{ .Date.Format "2006-01-02" }}){{ with .Description }}: {{ . }}{{ end }}
+{{- end }}
+{{- end }}
+
+{{- with $zhSite }}
+
+## 中文页面 (Chinese)
+
+- [主页]({{ .Home.Permalink }}index.md) ([HTML]({{ .Home.Permalink }})): 个人简介、精选工作与近期文章。
+{{- range slice "start-here" "projects" "open-source" "about" }}
+  {{- with $zhSite.GetPage . }}
+    {{- $md := .Permalink }}
+    {{- with .OutputFormats.Get "Markdown" }}{{- $md = .Permalink }}{{- end }}
+- [{{ .Title }}]({{ $md }}) ([HTML]({{ .Permalink }})){{ with .Description }}: {{ . }}{{ end }}
+  {{- end }}
+{{- end }}
+
+## 中文文章 (Chinese Writing)
+{{ range where .RegularPages "Section" "writing" }}
+  {{- $md := .Permalink }}
+  {{- with .OutputFormats.Get "Markdown" }}{{- $md = .Permalink }}{{- end }}
+- [{{ .Title }}]({{ $md }}) ([HTML]({{ .Permalink }}), {{ .Date.Format "2006-01-02" }}){{ with .Description }}: {{ . }}{{ end }}
+{{- end }}
+{{- end }}
+
+## External Links & Feeds
+
+- [GitHub (@Neuclic)](https://github.com/Neuclic): Public profile and open-source contributions.
+- [Notes / Personal LLM Wiki](https://neuclic.github.io/personal-llm-wiki/): LLM-maintained personal knowledge base on GitHub Pages.
+- [Lee-xeo/Claude-Cage](https://github.com/Lee-xeo/Claude-Cage): Open-source project where Neuclic is a collaborator (write access, 17 merged PRs).
+- [RSS Feed (EN)]({{ "index.xml" | absURL }}) | [Atom Feed (EN)]({{ "atom.xml" | absURL }})
+- [RSS Feed (ZH)]({{ "zh/index.xml" | absURL }}) | [Atom Feed (ZH)]({{ "zh/atom.xml" | absURL }})
