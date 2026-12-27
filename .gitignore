@@ -1,0 +1,14 @@
+# Hugo build output and generated resources
+public/
+resources/_gen/
+.hugo_build.lock
+
+# Private source notes — never publish or commit
+sources/
+
+# Local verification screenshots (not part of published site)
+screenshots/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

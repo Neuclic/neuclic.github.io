@@ -1,0 +1,189 @@
+baseURL = "https://neuclic.github.io/"
+title = "Mengran Hua (Neuclic)"
+theme = "PaperMod"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+hasCJKLanguage = true
+enableRobotsTXT = true
+enableEmoji = false
+buildDrafts = false
+buildFuture = false
+buildExpired = false
+
+[pagination]
+  pagerSize = 20
+
+[minify]
+  disableXML = false
+  minifyOutput = true
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = false
+  [markup.highlight]
+    noClasses = false
+    codeFences = true
+    guessSyntax = true
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+    ordered = false
+
+[mediaTypes]
+  [mediaTypes."text/markdown"]
+    suffixes = ["md"]
+  [mediaTypes."application/atom+xml"]
+    suffixes = ["xml"]
+
+[outputFormats]
+  [outputFormats.Markdown]
+    mediaType = "text/markdown"
+    baseName = "index"
+    isPlainText = true
+    notAlternative = false
+  [outputFormats.Atom]
+    mediaType = "application/atom+xml"
+    baseName = "atom"
+    isPlainText = false
+    notAlternative = false
+  [outputFormats.LLMS]
+    mediaType = "text/plain"
+    baseName = "llms"
+    isPlainText = true
+    notAlternative = true
+
+[outputs]
+  home = ["HTML", "RSS", "Atom", "JSON", "Markdown", "LLMS"]
+  section = ["HTML", "RSS", "Atom", "Markdown"]
+  page = ["HTML", "Markdown"]
+  taxonomy = ["HTML"]
+  term = ["HTML", "RSS"]
+
+[params]
+  env = "production"
+  author = "Mengran Hua (花梦燃)"
+  description = "Mengran Hua (花梦燃 / Neuclic) — AI Agent / Agent Harness Engineer. Writing, engineering projects, and open-source contributions."
+  defaultTheme = "auto"
+  disableThemeToggle = false
+  disableLangToggle = false
+  displayFullLangName = true
+  ShowReadingTime = true
+  ShowWordCount = false
+  ShowShareButtons = false
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = false
+  ShowCodeCopyButtons = true
+  ShowToc = true
+  TocOpen = false
+  ShowRssButtonInSectionTermList = false
+  ShowFullTextinRSS = false
+  disableScrollToTop = false
+  hideAuthor = true
+  DateFormat = "2006-01-02"
+  mainSections = ["writing"]
+
+  [params.label]
+    text = "Mengran Hua"
+
+  [params.assets]
+    favicon = "favicon.ico"
+    favicon16x16 = "favicon-16x16.png"
+    favicon32x32 = "favicon-32x32.png"
+    apple_touch_icon = "apple-touch-icon.png"
+    theme_color = "#ffffff"
+
+  [params.fuseOpts]
+    isCaseSensitive = false
+    shouldSort = true
+    location = 0
+    distance = 1000
+    threshold = 0.4
+    minMatchCharLength = 2
+    limit = 10
+    keys = ["title", "permalink", "summary", "content"]
+
+[languages]
+  [languages.en]
+    label = "EN"
+    locale = "en"
+    weight = 1
+    contentDir = "content/en"
+    title = "Mengran Hua"
+    [languages.en.params]
+      description = "Mengran Hua (花梦燃 / Neuclic) — AI Agent / Agent Harness Engineer. Notes on agent platforms, streaming protocols, developer harnesses, and open-source contributions."
+      languageAltTitle = "English"
+      [languages.en.params.label]
+        text = "Mengran Hua"
+    [[languages.en.menu.main]]
+      identifier = "start-here"
+      name = "Start Here"
+      url = "/start-here/"
+      weight = 10
+    [[languages.en.menu.main]]
+      identifier = "writing"
+      name = "Writing"
+      url = "/writing/"
+      weight = 20
+    [[languages.en.menu.main]]
+      identifier = "projects"
+      name = "Projects"
+      url = "/projects/"
+      weight = 30
+    [[languages.en.menu.main]]
+      identifier = "open-source"
+      name = "Open Source"
+      url = "/open-source/"
+      weight = 40
+    [[languages.en.menu.main]]
+      identifier = "notes"
+      name = "Notes"
+      url = "https://neuclic.github.io/personal-llm-wiki/"
+      weight = 50
+    [[languages.en.menu.main]]
+      identifier = "about"
+      name = "About"
+      url = "/about/"
+      weight = 60
+
+  [languages.zh]
+    label = "中文"
+    locale = "zh-CN"
+    weight = 2
+    contentDir = "content/zh"
+    title = "花梦燃"
+    [languages.zh.params]
+      description = "花梦燃（Mengran Hua / Neuclic）—— AI Agent / Agent Harness 工程师。记录 Agent 平台工程、流式协议、多模型工作流与开源贡献。"
+      languageAltTitle = "中文"
+      [languages.zh.params.label]
+        text = "花梦燃"
+    [[languages.zh.menu.main]]
+      identifier = "start-here"
+      name = "从这里开始"
+      url = "/start-here/"
+      weight = 10
+    [[languages.zh.menu.main]]
+      identifier = "writing"
+      name = "文章"
+      url = "/writing/"
+      weight = 20
+    [[languages.zh.menu.main]]
+      identifier = "projects"
+      name = "项目"
+      url = "/projects/"
+      weight = 30
+    [[languages.zh.menu.main]]
+      identifier = "open-source"
+      name = "开源"
+      url = "/open-source/"
+      weight = 40
+    [[languages.zh.menu.main]]
+      identifier = "notes"
+      name = "笔记"
+      url = "https://neuclic.github.io/personal-llm-wiki/"
+      weight = 50
+    [[languages.zh.menu.main]]
+      identifier = "about"
+      name = "关于"
+      url = "/about/"
+      weight = 60
