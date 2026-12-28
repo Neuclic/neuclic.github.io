@@ -1,7 +1,7 @@
 ---
 title: "花梦燃 (Mengran Hua)"
 subtitle: "软件工程师 · AI Agent 与开发工具"
-locationLine: "意向城市：深圳、北京、杭州、加拿大、英国 · 加拿大永久居民 · 中英文工作语言"
+locationLine: "意向城市：温哥华、多伦多、伦敦（无需工作签证）· 美国（TN 签证）· 深圳、北京、杭州 · 中英文工作语言"
 description: "花梦燃（Mengran Hua / Neuclic）—— 软件工程师，关注 AI Agent 系统、浏览器工作空间与开源开发工具。"
 ---
 

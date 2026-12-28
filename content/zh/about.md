@@ -8,8 +8,8 @@ ShowPostNavLinks: false
 
 **花梦燃（Mengran Hua）** · 网名：**Neuclic** · **软件工程师**
 
-- **意向城市**：深圳、北京、杭州、加拿大、英国。
-- **身份与语言**：加拿大永久居民（Canadian Permanent Resident），工作语言为中文与英文。
+- **意向城市**：温哥华、多伦多、伦敦（无需工作签证）、美国（TN 签证），以及深圳、北京、杭州。
+- **工作语言**：中文与英文。
 - **GitHub**：[github.com/Neuclic](https://github.com/Neuclic)
 - **知识笔记**：[neuclic.github.io/personal-llm-wiki](https://neuclic.github.io/personal-llm-wiki/)
 

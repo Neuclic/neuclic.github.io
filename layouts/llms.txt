@@ -1,6 +1,6 @@
 # Mengran Hua (花梦燃 / Neuclic)
 
-> Software engineer focusing on AI coding and agent systems, tool integration, browser-based workspaces, and open-source developer tools. Open to Shenzhen, Beijing, Hangzhou, Canada, or the UK. Canadian Permanent Resident. Working languages: English and Chinese.
+> Software engineer focusing on AI coding and agent systems, tool integration, browser-based workspaces, and open-source developer tools. Open to Vancouver, Toronto, and London (no work visa required), the US (TN visa), and Shenzhen, Beijing, Hangzhou. Working languages: English and Chinese.
 
 Every page and post on this site also has a clean Markdown version at `<page-url>index.md` (for example, {{ "about/index.md" | absURL }} or {{ "writing/claude-cage-contributions/index.md" | absURL }}).
 

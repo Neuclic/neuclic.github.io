@@ -8,8 +8,8 @@ ShowPostNavLinks: false
 
 **Mengran Hua (花梦燃)** · Handle: **Neuclic** · **Software Engineer**
 
-- **Open to**: Shenzhen, Beijing, Hangzhou, Canada, or the UK.
-- **Status & Languages**: Canadian Permanent Resident. Working languages: English and Chinese.
+- **Open to**: Vancouver, Toronto, London (no work visa required), the US (TN visa), and Shenzhen, Beijing, Hangzhou.
+- **Languages**: English and Chinese (working languages).
 - **GitHub**: [github.com/Neuclic](https://github.com/Neuclic)
 - **Notes**: [neuclic.github.io/personal-llm-wiki](https://neuclic.github.io/personal-llm-wiki/)
 

@@ -10,7 +10,7 @@ New here? Here is a quick map of the site depending on what you want to read.
 
 ## Background
 
-- [About](/about/): Technical focus, education, open-source record, availability (open to Shenzhen, Beijing, Hangzhou, Canada, or the UK; Canadian Permanent Resident; English and Chinese working languages), and GitHub contact.
+- [About](/about/): Technical focus, education, open-source record, availability (Vancouver, Toronto, London with no work visa required; US on TN visa; Shenzhen, Beijing, Hangzhou; English and Chinese working languages), and GitHub contact.
 - [AI Workflow & Usage](/about/#ai-workflow--usage): Active model subscriptions and interactive daily token usage across machines.
 - [Projects](/projects/): Overview of my technical focus areas, open-source work on Claude-Cage, and Personal LLM Wiki.
 
