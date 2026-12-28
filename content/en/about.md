@@ -52,9 +52,9 @@ Using coding agents heavily is part of how I engineer software — and for an Ag
 
 ### Measured Token Usage
 
-![Token usage, May – Dec 2026: 124.54B tokens including cache across my Mac and workstation, measured from local agent records](/token-usage.png)
+![Token usage, May 6 – Dec 27, 2026: 62.34B tokens across my Mac and workstation, combined from tokscale exports and rendered with open-source tokscale](/token-usage.png)
 
-This illustration summarizes token usage measured from local agent records on my Mac and my Windows workstation, May – Dec 2026: **124.54B tokens including cache reads** (Mac 98.28B from deduplicated usage history, workstation 26.26B from local session stores), of which **3.78B** is uncached input plus output. Cache reads dominate because multi-turn agent loops repeatedly reuse the same repository and conversation prefix. Cloud-only sessions are excluded.
+This chart is the official 3D contribution graph from open-source tokscale, combining tokscale exports from my Mac and my Windows workstation for May 6 – Dec 27, 2026: **62.34B tokens** across the two machines (Mac 36.63B, workstation 25.72B), including cache reads, over 177 active days. Cache reads dominate because multi-turn agent loops repeatedly reuse the same repository and conversation prefix. Cloud-only sessions are excluded.
 
 
 ## Contact
