@@ -11,7 +11,7 @@
 - GitHub: https://github.com/Neuclic
 - Notes (Personal LLM Wiki): https://neuclic.github.io/personal-llm-wiki/
 
-{{ .RawContent | strings.TrimSpace }}
+{{ $usageMd := partial "usage_markdown.md" . -}}{{ .RawContent | replaceRE `\{\{<\s*(usage-chart|tokscale)\s*>\}\}` $usageMd | strings.TrimSpace }}
 
 ## {{ if eq .Lang "zh" }}近期文章{{ else }}Recent Writing{{ end }}
 

@@ -1,0 +1,47 @@
+{{- $isZh := eq .Lang "zh" -}}
+<section class="tsw" id="ai-usage" data-lang="{{ if $isZh }}zh{{ else }}en{{ end }}" aria-label="{{ if $isZh }}2026 年 Token 用量交互图{{ else }}Interactive token usage chart for 2026{{ end }}">
+  {{- if not ($.Scratch.Get "tswAssets") -}}
+  {{- $.Scratch.Set "tswAssets" true -}}
+  {{- $css := resources.Get "tokscale/widget.css" | minify | fingerprint -}}
+  <style>{{ $css.Content | safeCSS }}</style>
+  {{- end }}
+  <div class="tsw-card">
+    <div class="tsw-top">
+      <div class="tsw-title">{{ if $isZh }}2026 年已使用 <b>1,292.8 亿</b> Token{{ else }}<b>129.3B</b> tokens used in 2026{{ end }}</div>
+      <div class="tsw-toggle" role="group" aria-label="{{ if $isZh }}视图切换{{ else }}View mode{{ end }}">
+        <button type="button" data-mode="3d" aria-pressed="true">3D</button>
+        <button type="button" data-mode="2d" aria-pressed="false">2D</button>
+      </div>
+    </div>
+    <div class="tsw-stats">
+      <div>
+        <div class="tsw-statsbox">
+          <div class="tsw-statslabel">{{ if $isZh }}Token 用量{{ else }}Token usage{{ end }}</div>
+          <div class="tsw-statsrow">
+            <div class="tsw-stat"><div class="v accent">$80.95K</div><div class="k">{{ if $isZh }}合计{{ else }}Total{{ end }}</div><div class="s">05/06 → 12/27</div></div>
+            <div class="tsw-stat"><div class="v">{{ if $isZh }}1,292.8 亿{{ else }}129.3B{{ end }}</div><div class="k">Tokens</div><div class="s">{{ if $isZh }}199 个活跃日{{ else }}199 active days{{ end }}</div></div>
+            <div class="tsw-stat"><div class="v">$3.11K</div><div class="k">{{ if $isZh }}最高单日{{ else }}Best day{{ end }}</div><div class="s">{{ if $isZh }}12 月 19 日{{ else }}Dec 19{{ end }}</div></div>
+          </div>
+        </div>
+        <div class="tsw-avg">{{ if $isZh }}日均：<b>$406.78</b> / 天{{ else }}Average: <b>$406.78</b> / day{{ end }}</div>
+      </div>
+    </div>
+    <div class="tsw-stage">
+      <canvas role="img" aria-label="{{ if $isZh }}2026 年 5 月 6 日至 12 月 27 日每日 Token 用量贡献图{{ else }}Daily token usage contribution graph, May 6 – Dec 27, 2026{{ end }}"></canvas>
+      <div class="tsw-tip" role="status" aria-live="polite"></div>
+    </div>
+    <div class="tsw-legend" aria-hidden="true"><span>{{ if $isZh }}低{{ else }}Low{{ end }}</span><span class="gap"></span><i class="tsw-swatch-empty"></i><i style="background:#cc5500"></i><i style="background:#ff8c00"></i><i style="background:#ffb347"></i><i style="background:#ffd699"></i><span class="gap"></span><span>{{ if $isZh }}高{{ else }}High{{ end }}</span></div>
+    <noscript>
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="{{ "token-usage-dark.png" | relURL }}">
+        <img src="{{ "token-usage-light.png" | relURL }}" alt="{{ if $isZh }}Token 用量（2026 年 5 月 6 日–12 月 27 日）：合计 1,292.8 亿 Token{{ else }}Token usage, May 6 – Dec 27, 2026: 129.3B tokens{{ end }}" style="width:100%;height:auto">
+      </picture>
+    </noscript>
+  </div>
+  {{- if not ($.Scratch.Get "tswScript") -}}
+  {{- $.Scratch.Set "tswScript" true -}}
+  <script type="application/json" id="tsw-data">{{ (resources.Get "tokscale/days.json").Content | safeJS }}</script>
+  {{- $js := resources.Get "tokscale/widget.js" | minify -}}
+  <script>{{ $js.Content | safeJS }}</script>
+  {{- end }}
+</section>

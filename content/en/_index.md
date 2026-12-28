@@ -18,8 +18,8 @@ My work sits at the boundary between language models and software systems: agent
 
 ## AI-Native Workflow & Usage
 
-Usage is part of my engineering resume. The chart below is the open-source tokscale 3D contribution graph of **62.34B tokens** combined from tokscale exports on my Mac and workstation (May 6 – Dec 27, 2026, cache included). [Details →](/about/#ai-native-workflow--usage)
+Usage is part of my engineering resume. The interactive chart below shows **129.3B tokens** (1,292.8亿) combined from my Mac Magpie historical snapshots, my Windows workstation, and my Linux workspace (May 6 – Dec 27, 2026; 199 active days, cache included). Hover any day for its breakdown, or switch between 3D and 2D. [Details →](/about/#ai-native-workflow--usage)
 
-![Token usage, May 6 – Dec 27, 2026: 62.34B tokens across my Mac and workstation, combined from tokscale exports and rendered with open-source tokscale](/token-usage.png)
+{{< tokscale >}}
 
 For working notes and reference material, I also maintain a live [Personal LLM Wiki](https://neuclic.github.io/personal-llm-wiki/).

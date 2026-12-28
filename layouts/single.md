@@ -18,5 +18,5 @@
 - Site index: {{ "llms.txt" | absURL }}
 
 {{ $usageMd := partial "usage_markdown.md" . -}}
-{{ $body := .RawContent | replaceRE `\{\{<\s*usage-chart\s*>\}\}` $usageMd -}}
+{{ $body := .RawContent | replaceRE `\{\{<\s*(usage-chart|tokscale)\s*>\}\}` $usageMd -}}
 {{ $body | strings.TrimSpace }}

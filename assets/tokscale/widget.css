@@ -1,0 +1,40 @@
+.tsw{--tsw-bg:#FAF9F6;--tsw-line:#E5E5E0;--tsw-ink:#1f1e1b;--tsw-muted:#6f6a60;--tsw-accent:#b4531a;--tsw-empty:#E6E1D8;--tsw-empty-side:#D9D3C8;--tsw-panel:rgba(255,255,255,.78);--tsw-tip:#1f1e1b;--tsw-tipink:#faf9f6;margin:18px 0 22px;scroll-margin-top:84px}
+html[data-theme="dark"] .tsw{--tsw-bg:#0B0F14;--tsw-line:#1f2630;--tsw-ink:#e6edf3;--tsw-muted:#8b949e;--tsw-accent:#e9a45b;--tsw-empty:#13171d;--tsw-empty-side:#0e1116;--tsw-panel:rgba(19,23,29,.82);--tsw-tip:#e6edf3;--tsw-tipink:#0b0f14}
+.tsw-card{position:relative;background:var(--tsw-bg);border:1px solid var(--tsw-line);border-radius:12px;padding:22px 24px 16px;color:var(--tsw-ink);font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;overflow:visible}
+.tsw-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.tsw-title{font-size:17px;line-height:1.3;color:var(--tsw-ink);letter-spacing:-.005em}
+.tsw-title b{color:var(--tsw-accent);font-weight:700}
+.tsw-toggle{display:inline-flex;border:1px solid var(--tsw-line);border-radius:7px;overflow:hidden;flex:none;background:var(--tsw-panel)}
+.tsw-toggle button{appearance:none;border:0;background:transparent;color:var(--tsw-muted);font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:6px 11px;cursor:pointer;letter-spacing:.04em}
+.tsw-toggle button+button{border-left:1px solid var(--tsw-line)}
+.tsw-toggle button[aria-pressed="true"]{color:var(--tsw-accent);background:color-mix(in srgb,var(--tsw-accent) 10%,transparent)}
+.tsw-toggle button:focus-visible{outline:2px solid var(--tsw-accent);outline-offset:-2px}
+.tsw-stats{display:flex;justify-content:flex-end;margin-top:14px}
+.tsw-statsbox{border:1px solid var(--tsw-line);border-radius:8px;background:var(--tsw-panel);min-width:270px}
+.tsw-statslabel{font-size:11.5px;color:var(--tsw-ink);padding:7px 12px 0;text-align:right}
+.tsw-statsrow{display:grid;grid-template-columns:repeat(3,1fr)}
+.tsw-stat{padding:6px 12px 9px;text-align:center}
+.tsw-stat+.tsw-stat{border-left:1px solid var(--tsw-line)}
+.tsw-stat .v{font-size:19px;font-weight:700;color:var(--tsw-ink);font-variant-numeric:tabular-nums;line-height:1.2}
+.tsw-stat .v.accent{color:var(--tsw-accent)}
+.tsw-stat .k{font-size:11px;color:var(--tsw-ink);margin-top:2px}
+.tsw-stat .s{font-size:10.5px;color:var(--tsw-muted);margin-top:1px;white-space:nowrap}
+.tsw-avg{font-size:10.5px;color:var(--tsw-muted);text-align:right;margin-top:5px}
+.tsw-avg b{color:var(--tsw-ink);font-weight:600}
+.tsw-stage{position:relative;margin-top:6px}
+.tsw-stage canvas{display:block;width:100%;height:auto;touch-action:pan-y}
+.tsw-tip{position:absolute;z-index:5;pointer-events:none;background:var(--tsw-tip);color:var(--tsw-tipink);border-radius:7px;padding:8px 10px;font-size:12px;line-height:1.45;box-shadow:0 6px 20px rgba(0,0,0,.18);min-width:170px;max-width:260px;opacity:0;transition:opacity .08s}
+.tsw-tip.on{opacity:1}
+.tsw-tip .d{font-weight:700;margin-bottom:3px}
+.tsw-tip .r{display:flex;justify-content:space-between;gap:14px}
+.tsw-tip .r span:last-child{font-variant-numeric:tabular-nums;font-weight:600}
+.tsw-tip .h{margin-top:5px;padding-top:4px;border-top:1px solid color-mix(in srgb,var(--tsw-tipink) 22%,transparent);opacity:.8;font-size:11px}
+.tsw-tip ul{list-style:none;margin:1px 0 0;padding:0}
+.tsw-tip li{display:flex;justify-content:space-between;gap:12px;font-size:11.5px}
+.tsw-tip li span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tsw-tip li span:last-child{font-variant-numeric:tabular-nums}
+.tsw-legend{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--tsw-line);border-radius:7px;padding:5px 9px;font-size:11px;color:var(--tsw-muted);margin-top:8px}
+.tsw-legend i{display:inline-block;width:10px;height:10px;border-radius:2px}
+.tsw-legend .gap{width:4px}
+@media (max-width:640px){.tsw-card{padding:16px 14px 12px}.tsw-stats{justify-content:stretch}.tsw-statsbox{width:100%;min-width:0}.tsw-stat .v{font-size:16px}.tsw-title{font-size:15px}}
+.tsw-swatch-empty{background:var(--tsw-empty)}
