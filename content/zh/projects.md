@@ -36,7 +36,7 @@ ShowPostNavLinks: false
 - **任务真值边界与工作空间隔离**：将任务发布对齐宿主权威任务模型，避免工作台在本地演变为第二套任务真值源，同时通过契约与 parity 测试加固工作空间隔离。
 - **数据源连接校验与编制能力**：要求数据源连接提案必须通过校验后再交接（移除外部 Python 校验器依赖并保留 OpenAPI 服务 base path），补齐上下文式任务书编写、资源矩阵写入工具以及元数据关系报告与语义模型修订能力。
 
-**主要技术栈**：TypeScript、Fastify、iframe `MessageChannel`、CDP。
+**主要技术栈**：TypeScript、iframe `MessageChannel`、CDP。
 
 ---
 

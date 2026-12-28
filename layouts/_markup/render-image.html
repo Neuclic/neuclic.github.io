@@ -1,0 +1,11 @@
+{{- $src := .Destination | safeURL -}}
+{{- $loading := "lazy" -}}
+{{- if in .Destination "token-usage" -}}{{- $loading = "eager" -}}{{- end -}}
+{{- $attributes := merge .Attributes (dict "alt" .Text "src" $src "title" (.Title | transform.HTMLEscape) "loading" $loading) -}}
+<img
+  {{- range $k, $v := $attributes -}}
+    {{- if $v -}}
+      {{- printf " %s=%q" $k $v | safeHTMLAttr -}}
+    {{- end -}}
+  {{- end -}}>
+{{- with .Title }}<figcaption>{{ . | safeHTML }}</figcaption>{{- end -}}

@@ -36,7 +36,7 @@ My contributions during the early build focused on the engineering foundation, h
 - **Task Source of Truth & Isolation**: Aligned task publishing with the host's authoritative task model so the workbench remains an authoring surface rather than a second source of truth, and hardened workspace isolation with contract and parity tests.
 - **Data-Source Handoff & Authoring**: Required data-source connection proposals to pass validation before handoff (removing an external Python validator dependency and preserving OpenAPI service base paths), and added contextual task-spec writing, resource-matrix tooling, and metadata relationship / semantic model revision flows.
 
-**Core stack**: TypeScript, Fastify, iframe `MessageChannel`, CDP.
+**Core stack**: TypeScript, iframe `MessageChannel`, CDP.
 
 ---
 

@@ -18,8 +18,8 @@ My work sits at the boundary between language models and software systems: agent
 
 ## AI-Native Workflow & Usage
 
-Usage is part of my engineering resume. The image below is a real screenshot of the Magpie token-usage app on my Mac (all time, all agents, cache included). [Details →](/about/#ai-native-workflow--usage)
+Usage is part of my engineering resume. The illustration below summarizes token usage measured from local agent records on my Mac and workstation (May – Dec 2026, cache included). [Details →](/about/#ai-native-workflow--usage)
 
-![Magpie token usage on my Mac, all time, all agents, including cache](/magpie-usage.png)
+![Token usage, May – Dec 2026: 124.54B tokens including cache across my Mac and workstation, measured from local agent records](/token-usage.png)
 
 For working notes and reference material, I also maintain a live [Personal LLM Wiki](https://neuclic.github.io/personal-llm-wiki/).

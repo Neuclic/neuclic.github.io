@@ -52,9 +52,9 @@ Using coding agents heavily is part of how I engineer software — and for an Ag
 
 ### Measured Token Usage
 
-![Magpie token usage on my Mac, all time, all agents, including cache](/magpie-usage.png)
+![Token usage, May – Dec 2026: 124.54B tokens including cache across my Mac and workstation, measured from local agent records](/token-usage.png)
 
-This is a real screenshot of the Magpie token-usage app on my Mac, with the time range set to **All** and every agent, provider, and model filter set to **All**. Magpie reads the agents' own local session files on this Mac. The headline total includes cache reads, which dominate because multi-turn agent loops repeatedly reuse the same repository and conversation prefix. It covers this Mac only, not other computers or cloud-only sessions.
+This illustration summarizes token usage measured from local agent records on my Mac and my Windows workstation, May – Dec 2026: **124.54B tokens including cache reads** (Mac 98.28B from deduplicated usage history, workstation 26.26B from local session stores), of which **3.78B** is uncached input plus output. Cache reads dominate because multi-turn agent loops repeatedly reuse the same repository and conversation prefix. Cloud-only sessions are excluded.
 
 
 ## Contact

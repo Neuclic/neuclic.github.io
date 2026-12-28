@@ -18,8 +18,8 @@ description: "花梦燃（Mengran Hua / Neuclic）—— AI Agent / Agent Harnes
 
 ## AI 原生工作流与用量
 
-对于 Agent Harness 工程师而言，真实的高频使用本身就是履历的一部分。下图是我 Mac 上 Magpie Token 用量应用的真实截图（全部时间、全部 Agent，含缓存）。[查看订阅配置与说明 →](/zh/about/#ai-原生工作流与用量)
+对于 Agent Harness 工程师而言，真实的高频使用本身就是履历的一部分。下图汇总了我的 Mac 与工作站基于本地 Agent 记录实测的 Token 用量（2026 年 5–12 月，含缓存）。[查看订阅配置与说明 →](/zh/about/#ai-原生工作流与用量)
 
-![Magpie 本机 Token 用量：全部时间、全部 Agent，含缓存](/magpie-usage.png)
+![Token 用量（2026 年 5–12 月）：Mac 与工作站合计 1245.4 亿 Token（含缓存），基于本地 Agent 记录实测](/token-usage.png)
 
 日常阅读与技术参考持续记录在独立发布的 [个人 LLM 知识库（Notes）](https://neuclic.github.io/personal-llm-wiki/)。
