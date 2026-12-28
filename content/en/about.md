@@ -1,15 +1,15 @@
 ---
 title: "About"
-description: "Background, experience, open-source record, and AI-native coding workflow of Mengran Hua (花梦燃 / Neuclic)."
+description: "Background, technical focus, open-source contributions, and AI coding workflow of Mengran Hua (花梦燃 / Neuclic)."
 ShowToc: true
 ShowReadingTime: false
 ShowPostNavLinks: false
 ---
 
-**Mengran Hua (花梦燃)** · Handle: **Neuclic** · **AI Agent / Agent Harness Engineer**
+**Mengran Hua (花梦燃)** · Handle: **Neuclic** · **Software Engineer**
 
-- **Location & Availability**: Open to Shenzhen, Beijing, Hangzhou, Canada, or the UK.
-- **Work Authorization**: Canadian Permanent Resident. English as a working language.
+- **Open to**: Shenzhen, Beijing, Hangzhou, Canada, or the UK.
+- **Status & Languages**: Canadian Permanent Resident. Working languages: English and Chinese.
 - **GitHub**: [github.com/Neuclic](https://github.com/Neuclic)
 - **Notes**: [neuclic.github.io/personal-llm-wiki](https://neuclic.github.io/personal-llm-wiki/)
 
@@ -17,31 +17,20 @@ ShowPostNavLinks: false
 
 - **South China University of Technology (华南理工大学)** — B.S. in Computer Science, 2022–2026.
 
-## Experience
+## What I Work On
 
-### AI Agent Platform Engineer
-
-*Full-time · Jun 2026–present*
-
-- **Enterprise AI Agent Platform**: Built the software deployment pipeline and worked across session and model integration, engineer workbench and workflows, project-management tooling (planning multi-source integration with several issue trackers as peers), and platform backend and data maintenance. Worked on the existing Generic Agent framework and resolved protocol issues. Integrated the AG-UI streaming protocol on top of the existing AG-UI SDK (native Responses, protocol conversion, frontend state layer, and streaming UI). Followed up issues, fixes, and releases through to delivery.
-- **Enterprise Agent Authoring Workbench** *(Jul–Aug 2026, early build)*: Contributed to the early build of a browser-hosted workbench for designing, assembling, and publishing digital employees (数智员工). Set up the project scaffold, a CDP test base, design-system primitives, and the host bridge skeleton; moved host integration to generic host capabilities and iframe `MessageChannel`; extracted a master shell for the host CSP; aligned task publishing with the host's authoritative task model so the workbench does not become a second source of truth and hardened workspace isolation; required data-source connection proposals to be validated before handoff; added task-spec writing, resource-matrix tools, and metadata semantic revisions.
-
-### Agent Development Intern
-
-*Mar–Jun 2026*
-
-Built early internal Agent tools for a large enterprise using LangChain, RAG, tool calling, and private model deployment:
-
-- **HR Leave-Approval Agent**: Built for an ~80,000-employee organization, reducing the approval cycle from hours to minutes.
-- **Product & Standards Intelligence Agent**: Automated daily crawling of 20 source sites, reducing manual maintenance time by ~90%.
+- **AI Coding & Agent Systems**: Building reliable software around language models — execution loops, session lifecycle, permission limits, and clean recovery when tool calls or network requests fail.
+- **Tool Integration & Streaming UIs**: Connecting models to external tools and APIs while keeping backend execution events separate from frontend rendering state so both sides remain easy to maintain and test.
+- **Browser & Desktop Workspaces**: Designing web-based and local developer workspaces with clear state ownership, isolated working directories, and upfront input validation.
+- **Practical Engineering Workflows**: Using multiple coding models in day-to-day development and relying on automated tests, reproducible builds, and browser checks to verify results.
 
 ## Open Source
 
-- **[Lee-xeo/Claude-Cage](https://github.com/Lee-xeo/Claude-Cage)** — Collaborator (write access), **17 merged PRs** (`#1645`, `#1641`, `#1640`, `#1639`, `#1638`, `#1635`, `#1631`–`#1625`, `#1320`, `#1319`, `#1299`, `#1298`). Work spans Claude Code session monitoring and automatic account handoff, cross-platform bridge and stability fixes, and proxy/network configuration and diagnostics. See the [Open Source page](/open-source/) or the [technical writeup](/writing/claude-cage-contributions/).
+- **[Lee-xeo/Claude-Cage](https://github.com/Lee-xeo/Claude-Cage)** — Collaborator (write access), **17 merged PRs** (`#1645`, `#1641`, `#1640`, `#1639`, `#1638`, `#1635`, `#1631`–`#1625`, `#1320`, `#1319`, `#1299`, `#1298`). Work covers Claude Code session monitoring and automatic account switching, cross-platform desktop and VM stability fixes, and proxy configuration and diagnostics. See the [Open Source page](/open-source/) or the [technical writeup](/writing/claude-cage-contributions/).
 
-## AI-Native Workflow & Usage
+## AI Workflow & Usage
 
-Using coding agents heavily is part of how I engineer software — and for an Agent Harness engineer, hands-on usage is part of the resume. I work daily across multiple frontier coding agents orchestrated from one environment, verifying changes through automated tests, contract checks, and reproducible builds.
+I use coding agents every day as regular engineering tools, combining multiple models in one workspace and checking changes through automated tests and clean builds.
 
 ### Active Subscriptions
 
@@ -56,7 +45,6 @@ Using coding agents heavily is part of how I engineer software — and for an Ag
 
 This interactive chart combines token usage from my Mac Magpie historical snapshots, my Windows workstation, and my Linux workspace for May 6 – Dec 27, 2026: **129.3B tokens** in total (3.87B uncached), including cache reads, over 199 active days across 11 clients and 79 models. Cache reads dominate because multi-turn agent loops repeatedly reuse the same repository and conversation prefix. Hover any day to see its tokens, uncached share, estimated API cost, and top models.
 
-
 ## Contact
 
-The best way to reach me or review my public engineering work is through GitHub: [github.com/Neuclic](https://github.com/Neuclic).
+The best way to reach me or browse my public work is through GitHub: [github.com/Neuclic](https://github.com/Neuclic).

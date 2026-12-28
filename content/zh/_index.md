@@ -1,24 +1,23 @@
 ---
 title: "花梦燃 (Mengran Hua)"
-subtitle: "AI Agent / Agent Harness 工程师"
-locationLine: "求职意向城市：深圳、北京、杭州、加拿大、英国 · 加拿大永久居民 · 可英文工作"
-description: "花梦燃（Mengran Hua / Neuclic）—— AI Agent / Agent Harness 工程师。专注于 Agent 平台工程、流式协议接入、Web 宿主工作台与开源贡献。"
+subtitle: "软件工程师 · AI Agent 与开发工具"
+locationLine: "意向城市：深圳、北京、杭州、加拿大、英国 · 加拿大永久居民 · 中英文工作语言"
+description: "花梦燃（Mengran Hua / Neuclic）—— 软件工程师，关注 AI Agent 系统、浏览器工作空间与开源开发工具。"
 ---
 
-我是花梦燃（**Mengran Hua**，网名 **Neuclic**），一名 AI Agent / Agent Harness 工程师。2026 年本科毕业于华南理工大学计算机科学专业，目前担任 AI Agent 平台研发工程师，从事企业级 Agent 平台、流式协议接入与浏览器宿主工作台的研发。
+我是花梦燃（**Mengran Hua**，网名 **Neuclic**），软件工程师，本科毕业于华南理工大学计算机科学专业（2022–2026）。我主要关注可靠的 AI 编程与 Agent 系统、模型与外部工具连接、浏览器端工作空间，以及可测试的工程工作流。
 
-我的工作集中在模型能力与真实软件系统的交界处：Agent 运行时与流式协议、边界清晰的 Web 宿主工作台、软件部署流水线，以及让编程智能体产出可验证结果的工程 Harness。
+相比追逐概念，我更关心怎么把接入大模型的软件做稳：理清后端执行与前端界面的状态分工、做好工具与接口校验、隔离好本地与网页工作区，并用快速的自动化测试为改动兜底。
 
-## 精选工作
+## 方向与项目
 
-- **企业级 AI Agent 平台** — *AI Agent 平台研发，2026.06 – 至今*。负责会话与模型接入、工程师工作台与 Workflow、项目管理工具、软件部署流水线搭建、平台后台与数据维护；在现有 Generic Agent 框架上处理协议与流式问题，并基于现有 AG-UI SDK 完成 AG-UI 流式协议接入。[查看项目 →](/zh/projects/#企业级-ai-agent-平台)
-- **企业级数智员工编排工作台** — *浏览器宿主工作台，2026.07 – 2026.08 早期建设*。运行在 Web 宿主中的数智员工设计工作台：搭建 monorepo 脚手架、CDP 测试底座、设计系统原语与宿主桥骨架；迁移至通用宿主 capabilities 与 iframe `MessageChannel`，抽取适配宿主 CSP 的 master shell；将任务发布对齐宿主 `OrgTask` 真值边界并加固工作空间隔离，落地数据源连接提案校验。[查看项目 →](/zh/projects/#企业级数智员工编排工作台)
-- **企业内部 Agent 工具** — *Agent 开发实习，2026.03 – 2026.06*。面向约 8 万人规模企业落地 HR 假条审批 Agent（审批周期从数小时缩短至分钟级），以及每天抓取 20 个源站的产品与标准情报 Agent（人工维护时间减少约 90%）。[查看项目 →](/zh/projects/#企业内部-agent-工具)
-- **Lee-xeo/Claude-Cage** — *开源项目 Collaborator（write 权限），已合并 17 个 PR*。合入改动涵盖 Claude Code 会话监控与自动账号交接、跨平台桥接与客机浏览器稳定性修复、代理网络配置与诊断码保留。[详细复盘 →](/zh/writing/claude-cage-contributions/) · [开源页面 →](/zh/open-source/)
+- **技术方向** — 聚焦可靠的 AI 编程与 Agent 系统、模型与工具连接及流式界面、浏览器与桌面端工作空间，以及面向代码改动的自动化测试验证。[查看详情 →](/zh/projects/#技术方向)
+- **Lee-xeo/Claude-Cage** — *开源项目 Collaborator（write 权限），已合并 17 个 PR*。涵盖 Claude Code 会话监控与自动切号、跨平台桌面端与虚拟机稳定性修复，以及代理网络配置与故障诊断。[文章复盘 →](/zh/writing/claude-cage-contributions/) · [开源页面 →](/zh/open-source/)
+- **Personal LLM Wiki** — 发布在 GitHub Pages 上、借助大模型维护的个人技术笔记与参考资料库。[访问知识库 →](https://neuclic.github.io/personal-llm-wiki/) · [项目介绍 →](/zh/projects/#personal-llm-wiki)
 
-## AI 原生工作流与用量
+## AI 工作流与用量
 
-对于 Agent Harness 工程师而言，真实的高频使用本身就是履历的一部分。下图是可交互的 Token 用量贡献图，汇总了我的 Mac Magpie 历史快照、Windows 工作站与 Linux 工作环境的 Token 用量（2026 年 5 月 6 日–12 月 27 日，合计 **1,292.8 亿**，共 199 个活跃日，含缓存）。将鼠标悬停在任意一天可查看明细，并可在 3D 与 2D 之间切换。[查看订阅配置与说明 →](/zh/about/#ai-原生工作流与用量)
+在日常开发中高频使用编程智能体是我工作方式的一部分。下图是可交互的 Token 用量贡献图，汇总了我的 Mac Magpie 历史快照、Windows 工作站与 Linux 工作环境的 Token 用量（2026 年 5 月 6 日–12 月 27 日，合计 **1,292.8 亿**，共 199 个活跃日，含缓存）。将鼠标悬停在任意一天可查看明细，并可在 3D 与 2D 之间切换。[查看订阅与说明 →](/zh/about/#ai-工作流与用量)
 
 {{< tokscale >}}
 

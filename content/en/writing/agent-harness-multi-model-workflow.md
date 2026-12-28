@@ -1,46 +1,46 @@
 ---
-title: "Agent Harnesses and a Multi-Model Coding Workflow"
+title: "Building Reliable Workflows Around Coding Agents"
 date: 2026-12-27
-description: "Pragmatic notes on separating agent runtime from harness, orchestrating multiple coding agents from one workspace, and closing the loop with tests."
-tags: ["agent-harness", "ai-engineering", "workflow"]
+description: "Practical notes on the tooling around coding models, using multiple agents in one workspace, and verifying changes with automated tests."
+tags: ["ai-agents", "software-engineering", "workflow"]
 ShowToc: true
 ---
 
-Most of my work over the past year has involved both building AI Agent systems (platform backends, streaming protocols, web workbenches) and relying heavily on coding agents to ship real repositories. Working on both sides makes one thing clear quickly: model capability matters, but reliability in day-to-day engineering is mostly determined by the harness around the model.
+Spending time both building AI agent tools and using coding agents every day on real repositories makes one lesson obvious quickly: raw model quality matters, but day-to-day reliability comes mostly from the engineering setup around the model.
 
-## Runtime vs. Harness
+## Execution Engine vs. Surrounding Setup
 
-It helps to separate two layers that are often blurred together:
+Two layers often get mixed together in discussions about AI agents, and separating them makes systems easier to reason about:
 
-- **Agent Runtime** is the execution engine. It turns tool calls into actions and manages the loop: tool invocation, MCP clients, external API calls, lifecycle management, state transitions, permission boundaries, cancellation, timeouts, and error recovery.
-- **Agent Harness** wraps the runtime with everything that shapes and checks behavior on a real task: prompts and instructions, context management, tool contracts, state ownership boundaries, and verification infrastructure (unit tests, contract checks, end-to-end runs).
+- **The execution loop (runtime)** runs the mechanics: sending messages, calling tools and MCP servers, talking to external APIs, enforcing permissions, and handling cancellations, timeouts, and retries.
+- **The surrounding setup (often called the harness)** shapes how an agent actually tackles a task: clear instructions, relevant context, well-defined tool interfaces, clean state ownership, and automated tests that check whether a change really works.
 
-When a workflow fails in production, the root cause is frequently in the harness rather than raw model intelligence — an ambiguous specification, missing state boundaries, stale context, or a feedback loop that does not verify what the agent changed.
+When an agent produces bad results on a real codebase, the problem is usually in that second layer rather than raw model capability — vague requirements, outdated context, tangled state, or no automated check to catch mistakes.
 
-## State Boundaries Matter More Than Clever Prompts
+## Simple State Boundaries Beat Clever Prompts
 
-Building streaming UIs and browser-hosted workbenches reinforces the same design discipline:
+A few basic software design habits carry even more weight when an agent is in the loop:
 
-- **Keep execution state separate from UI rendering state.** When integrating streaming protocols like AG-UI, treating the protocol strictly as an event channel — rather than letting the agent mutate DOM or own presentation logic — keeps both sides testable. The frontend consumes structured events and lets its own state layer and UI framework handle rendering.
-- **Refuse to create a second source of truth.** In workbench systems (like authoring tasks for a host platform), it is tempting to simulate execution state locally for convenience. Doing so creates drift that tests struggle to contain. Keeping authoring drafts clearly separated from the host's authoritative task record avoids an entire class of synchronization bugs.
-- **Validate at boundaries before handoff.** Whether validating a data-source connection proposal before provisioning or using structured error codes instead of string matching in client diagnostics, narrow contracts fail cleanly and give the agent something concrete to react to.
+- **Keep backend execution separate from UI state.** When streaming model output and tool events to a web interface, treat the stream as plain structured events rather than letting backend agent logic reach into frontend rendering. The UI reads events and updates its own state, keeping both sides easy to test independently.
+- **Avoid duplicate sources of state.** In interactive workspaces, it is tempting to mirror or guess backend state locally for convenience. That almost always drifts out of sync over time. Keeping unsaved local drafts clearly separate from saved records prevents a whole category of subtle bugs.
+- **Validate inputs early and return clear error codes.** Checking configuration inputs upfront and classifying failures with explicit error codes — rather than matching human-readable error strings — makes bugs much easier for both engineers and agents to diagnose.
 
-## Working Across Multiple Coding Agents
+## Using Multiple Coding Models in One Workspace
 
-In my own daily development, I do not treat one model or one coding CLI as the only tool. I run multiple frontier agents — **Codex**, **Claude Code**, and **Antigravity (Gemini)** — orchestrated from a single workspace, alongside Grok for occasional research and quick cross-checks.
+In daily development, I do not rely on a single model or one CLI for everything. From the same workspace, I regularly combine **Codex**, **Claude Code**, and **Antigravity (Gemini)** depending on the task, with Grok on the side for quick lookups and cross-checks.
 
-A few practical habits make a multi-model workflow hold together without turning into chaos:
+Three simple habits keep a multi-model setup orderly instead of chaotic:
 
-1. **Keep the repository and plain text as the shared memory.** Specifications, architectural constraints, and task checklists live in files inside the repo (or clean git commits), not locked inside one chat window's history. Any agent entering a task reads the same ground truth.
-2. **Use git worktrees and clean diffs for isolation.** When running tasks in parallel or asking a second model to review a patch, isolating workspaces prevents colliding edits and makes review objective: the reviewer inspects an actual diff and test output, not another agent's self-reported summary.
-3. **Stay skeptical of role-play multi-agent architectures.** Splitting a single linear task across several "persona" agents adds communication loss and context-synchronization overhead. In practice, a single capable agent with clear context and tight verification loops often outperforms elaborate agent org charts. Parallelism earns its keep when work genuinely decomposes into independent slices or requires isolated context and permissions.
+1. **Keep shared context in files inside the repository.** Goals, design notes, and task checklists belong in plain files or clean git commits, not buried in one chat session. Any tool picking up the next step reads the same facts.
+2. **Isolate parallel work with git worktrees and review real diffs.** Separate working directories prevent conflicting edits when running tasks side by side. When asking another model to review a change, give it the actual `git diff` and test output rather than the first agent's summary of its own work.
+3. **Skip elaborate role-playing agent chains when one focused agent will do.** Splitting a single step-by-step coding task across multiple "persona" agents usually loses context at every handoff. One capable model with clear scope and fast tests often works better. Save parallel agents for tasks that genuinely split into independent pieces or need separate permissions.
 
-## Verification Is the Load-Bearing Loop
+## Let Automated Tests Do the Verification
 
-As coding models improve, the bottleneck shifts away from writing code line by line toward defining what "done" means and checking it reliably. The three-step loop that holds up best in real projects is simple:
+As coding models get better at writing code quickly, the real bottleneck becomes defining what "done" looks like and checking it automatically. The workflow that holds up best in practice has three straightforward steps:
 
-1. **Clear input specification and acceptance criteria**: define scope, invariants, and what must *not* change before editing.
-2. **Automated execution and verification**: let the agent run unit tests, contract/parity checks, build steps, and end-to-end checks (such as CDP or headless browser verification for UI work) directly against real outputs.
-3. **Regression and repair**: feed concrete failures — stack traces, diff mismatches, broken links, layout screenshots — straight back into the loop until checks pass cleanly.
+1. **Define scope upfront**: write down what needs to change and what must stay untouched before editing files.
+2. **Check real outputs automatically**: run unit tests, builds, linters, and browser checks directly against the modified project.
+3. **Feed concrete failures straight back**: pass actual stack traces, failed diffs, broken links, or screenshots back into the task until every check passes.
 
-This is also why agent test infrastructure is worth investing in early. A fast, deterministic test suite turns an agent from a text generator that sounds plausible into an engineering tool whose work can actually be audited and merged.
+Investing early in fast, predictable tests pays off quickly. Good automated checks turn a coding agent from a plausible-sounding text generator into a practical tool whose changes you can review and merge with confidence.

@@ -1,4 +1,4 @@
 ---
 title: "文章"
-description: "关于 AI Agent Harness、多模型编程工作流与开源系统维护的工程笔记。"
+description: "关于 AI 辅助编程、多模型工作流与开源项目维护的工程笔记。"
 ---

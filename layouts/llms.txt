@@ -1,6 +1,6 @@
 # Mengran Hua (花梦燃 / Neuclic)
 
-> AI Agent / Agent Harness Engineer. Building AI agent platforms, streaming protocols (AG-UI), web workbenches, and open-source agent infrastructure. Open to Shenzhen, Beijing, Hangzhou, Canada, or the UK. Canadian Permanent Resident. English as a working language.
+> Software engineer focusing on AI coding and agent systems, tool integration, browser-based workspaces, and open-source developer tools. Open to Shenzhen, Beijing, Hangzhou, Canada, or the UK. Canadian Permanent Resident. Working languages: English and Chinese.
 
 Every page and post on this site also has a clean Markdown version at `<page-url>index.md` (for example, {{ "about/index.md" | absURL }} or {{ "writing/claude-cage-contributions/index.md" | absURL }}).
 
@@ -11,7 +11,7 @@ Every page and post on this site also has a clean Markdown version at `<page-url
 
 ## Core Pages (English)
 
-- [Home]({{ .Home.Permalink }}index.md) ([HTML]({{ .Home.Permalink }})): Overview, positioning, selected work, and recent writing.
+- [Home]({{ .Home.Permalink }}index.md) ([HTML]({{ .Home.Permalink }})): Overview, technical focus, projects, and recent writing.
 {{- range slice "start-here" "projects" "open-source" "about" }}
   {{- with $enSite.GetPage . }}
     {{- $md := .Permalink }}
@@ -32,7 +32,7 @@ Every page and post on this site also has a clean Markdown version at `<page-url
 
 ## 中文页面 (Chinese)
 
-- [主页]({{ .Home.Permalink }}index.md) ([HTML]({{ .Home.Permalink }})): 个人简介、精选工作与近期文章。
+- [主页]({{ .Home.Permalink }}index.md) ([HTML]({{ .Home.Permalink }})): 个人简介、技术方向、公开项目与近期文章。
 {{- range slice "start-here" "projects" "open-source" "about" }}
   {{- with $zhSite.GetPage . }}
     {{- $md := .Permalink }}

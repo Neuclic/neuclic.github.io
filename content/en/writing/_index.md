@@ -1,4 +1,4 @@
 ---
 title: "Writing"
-description: "Engineering notes on AI agent harnesses, multi-model coding workflows, and open-source systems."
+description: "Notes on building with AI coding tools, multi-model workflows, and open-source software."
 ---

@@ -63,7 +63,7 @@ buildExpired = false
 [params]
   env = "production"
   author = "Mengran Hua (花梦燃)"
-  description = "Mengran Hua (花梦燃 / Neuclic) — AI Agent / Agent Harness Engineer. Writing, engineering projects, and open-source contributions."
+  description = "Mengran Hua (花梦燃 / Neuclic) — Software engineer focusing on AI agent systems, developer tools, and open source."
   defaultTheme = "auto"
   disableThemeToggle = false
   disableLangToggle = false
@@ -111,7 +111,7 @@ buildExpired = false
     contentDir = "content/en"
     title = "Mengran Hua"
     [languages.en.params]
-      description = "Mengran Hua (花梦燃 / Neuclic) — AI Agent / Agent Harness Engineer. Notes on agent platforms, streaming protocols, developer harnesses, and open-source contributions."
+      description = "Mengran Hua (花梦燃 / Neuclic) — Software engineer focusing on AI agent systems, browser-based workspaces, and open-source developer tools."
       languageAltTitle = "English"
       [languages.en.params.label]
         text = "Mengran Hua"
@@ -153,7 +153,7 @@ buildExpired = false
     contentDir = "content/zh"
     title = "花梦燃"
     [languages.zh.params]
-      description = "花梦燃（Mengran Hua / Neuclic）—— AI Agent / Agent Harness 工程师。记录 Agent 平台工程、流式协议、多模型工作流与开源贡献。"
+      description = "花梦燃（Mengran Hua / Neuclic）—— 软件工程师，关注 AI Agent 系统、浏览器工作空间与开源开发工具。"
       languageAltTitle = "中文"
       [languages.zh.params.label]
         text = "花梦燃"
