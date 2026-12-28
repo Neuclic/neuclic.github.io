@@ -12,7 +12,7 @@ New here? This page points to the highest-signal parts of the site depending on 
 
 - [About & CV](/about/): Education, work history, open-source record, work authorization (open to Shenzhen, Beijing, Hangzhou, Canada, or the UK; Canadian Permanent Resident), and contact via GitHub.
 - [AI-Native Workflow & Usage](/about/#ai-native-workflow--usage): Active model subscriptions and measured local token usage (with exact scope and breakdown by provider and token type).
-- [Projects](/projects/): Architectural summaries of my work on the DinTal AI Agent platform, the FDE Workbench early build, internal manufacturing Agents at Luxshare, and my Personal LLM Wiki.
+- [Projects](/projects/): Architectural summaries of my work on an enterprise AI Agent platform, the early build of an enterprise agent authoring workbench, internal enterprise Agents, and my Personal LLM Wiki.
 
 ## Open Source
 

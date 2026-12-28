@@ -19,20 +19,20 @@ ShowPostNavLinks: false
 
 ## Experience
 
-### Shenzhen Kuakua Jingling Technology (深圳夸夸菁领科技有限公司)
+### AI Agent Platform Engineer
 
-**AI Agent Platform Engineer** · *Full-time · Jun 2026–present*
+*Full-time · Jun 2026–present*
 
-- **DinTal (研发大师) AI Agent Platform**: Built the software deployment pipeline and worked across session and model integration, engineer workbench and workflows, Jira-modeled project-management tooling (planning multi-source integration with Teambition and Redmine as peers), and platform backend and data maintenance. Worked on the existing Generic Agent framework and resolved protocol issues. Integrated the AG-UI streaming protocol on top of the existing AG-UI SDK (native Responses, protocol conversion, frontend state layer, and streaming UI). Followed up issues, fixes, and releases for external customer **Shokz (韶音)**.
-- **FDE Workbench** *(Jul 9 – Aug 14, 2026, early build; 502 commits authored)*: Contributed to the early build of a browser workbench running inside the DinTalClaw Web host for designing, assembling, and publishing digital employees (数智员工). Set up the project scaffold, a CDP test base, design-system primitives, and the host bridge skeleton; moved host integration to generic host capabilities and iframe `MessageChannel`; extracted a master shell for the host CSP; aligned task publishing with the host's `OrgTask` so the workbench does not become a second source of truth and hardened workspace isolation; required data-source connection proposals to be validated before handoff; added task-spec writing, resource-matrix tools, and metadata semantic revisions.
+- **Enterprise AI Agent Platform**: Built the software deployment pipeline and worked across session and model integration, engineer workbench and workflows, project-management tooling (planning multi-source integration with several issue trackers as peers), and platform backend and data maintenance. Worked on the existing Generic Agent framework and resolved protocol issues. Integrated the AG-UI streaming protocol on top of the existing AG-UI SDK (native Responses, protocol conversion, frontend state layer, and streaming UI). Followed up issues, fixes, and releases through to delivery.
+- **Enterprise Agent Authoring Workbench** *(Jul–Aug 2026, early build)*: Contributed to the early build of a browser-hosted workbench for designing, assembling, and publishing digital employees (数智员工). Set up the project scaffold, a CDP test base, design-system primitives, and the host bridge skeleton; moved host integration to generic host capabilities and iframe `MessageChannel`; extracted a master shell for the host CSP; aligned task publishing with the host's authoritative task model so the workbench does not become a second source of truth and hardened workspace isolation; required data-source connection proposals to be validated before handoff; added task-spec writing, resource-matrix tools, and metadata semantic revisions.
 
-### Luxshare (立讯精密)
+### Agent Development Intern
 
-**Agent Development Intern** · *Mar–Jun 2026*
+*Mar–Jun 2026*
 
-Built early internal Agent tools for a large manufacturing enterprise using LangChain, RAG, tool calling, and private model deployment:
+Built early internal Agent tools for a large enterprise using LangChain, RAG, tool calling, and private model deployment:
 
-- **HR Leave-Approval Agent**: Built for an ~80,000-employee company, reducing the approval cycle from hours to minutes.
+- **HR Leave-Approval Agent**: Built for an ~80,000-employee organization, reducing the approval cycle from hours to minutes.
 - **Product & Standards Intelligence Agent**: Automated daily crawling of 20 source sites, reducing manual maintenance time by ~90%.
 
 ## Open Source
@@ -52,9 +52,10 @@ Using coding agents heavily is part of how I engineer software — and for an Ag
 
 ### Measured Token Usage
 
-{{< usage-chart >}}
+![Magpie token usage on my Mac, all time, all agents, including cache](/magpie-usage.png)
 
-In agentic coding loops, prompt cache reads naturally dominate total token counts because multi-turn tool execution repeatedly reuses the same repository and conversation prefix. Showing cache reads (49.3B), uncached input (1.63B), output (172M, including ~68M reasoning tokens), and cache creation (89M) side by side keeps the headline figure transparent rather than inflated.
+This is a real screenshot of the Magpie token-usage app on my Mac, with the time range set to **All** and every agent, provider, and model filter set to **All**. Magpie reads the agents' own local session files on this Mac. The headline total includes cache reads, which dominate because multi-turn agent loops repeatedly reuse the same repository and conversation prefix. It covers this Mac only, not other computers or cloud-only sessions.
+
 
 ## Contact
 
