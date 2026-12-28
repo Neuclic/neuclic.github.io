@@ -1,7 +1,7 @@
 ---
 title: "Mengran Hua (花梦燃)"
 subtitle: "Software Engineer · AI Agents & Developer Tools"
-locationLine: "Open to Shenzhen, Beijing, Hangzhou, Canada, or the UK · Canadian Permanent Resident · English & Chinese"
+locationLine: "Open to Vancouver, Toronto, London (no work visa required) · US (TN visa) · Shenzhen, Beijing, Hangzhou · English & Chinese"
 description: "Mengran Hua (花梦燃 / Neuclic) — Software engineer focusing on AI agent systems, browser-based workspaces, and open-source developer tools."
 ---
 
